@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubre Tu Tipo Metabólico Ancestral</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#f6efe4;color:#2d2d2d;min-height:100vh}
+.container{max-width:680px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:30px 0 20px}
+.header h1{color:#20646c;font-size:1.8em;margin-bottom:6px}
+.header p{color:#5e8e82;font-size:0.95em;font-style:italic}
+.brand{color:#b0c7c4;font-size:0.75em;letter-spacing:2px;font-family:Arial,sans-serif;margin-bottom:10px}
+.intro-card{background:#fff;border-radius:12px;padding:28px;margin:20px 0;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid #a75e58}
+.intro-card p{line-height:1.6;margin-bottom:12px;font-size:0.95em}
+.intro-card p:last-child{margin-bottom:0}
+.name-input{width:100%;padding:14px 18px;border:2px solid #b0c7c4;border-radius:8px;font-size:1em;font-family:Georgia,serif;background:#fff;margin:16px 0;transition:border-color 0.3s}
+.name-input:focus{outline:none;border-color:#20646c}
+.btn{display:inline-block;padding:14px 40px;border:none;border-radius:8px;font-size:1em;font-family:Georgia,serif;cursor:pointer;transition:all 0.3s}
+.btn-primary{background:#20646c;color:#fff}
+.btn-primary:hover{background:#1a5259}
+.btn-primary:disabled{background:#b0c7c4;cursor:not-allowed}
+.btn-secondary{background:#a75e58;color:#fff}
+.btn-secondary:hover{background:#8f4f4a}
+.center{text-align:center}
+.progress-bar{background:#e8e0d6;border-radius:20px;height:8px;margin:20px 0 10px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#20646c,#5e8e82);height:100%;border-radius:20px;transition:width 0.4s ease}
+.progress-text{text-align:center;color:#5e8e82;font-size:0.85em;margin-bottom:20px;font-family:Arial,sans-serif}
+.question-card{background:#fff;border-radius:12px;padding:28px;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,0.06);animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.question-num{color:#a75e58;font-size:0.8em;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px;margin-bottom:8px}
+.question-text{color:#20646c;font-size:1.1em;font-weight:bold;margin-bottom:20px;line-height:1.4}
+.option{display:block;padding:16px 20px;margin:10px 0;border:2px solid #e8e0d6;border-radius:10px;cursor:pointer;transition:all 0.25s;line-height:1.5;font-size:0.95em}
+.option:hover{border-color:#5e8e82;background:#f0f7f5}
+.option.selected{border-color:#20646c;background:#e8f4f2;box-shadow:0 0 0 1px #20646c}
+.option-label{color:#a75e58;font-weight:bold;margin-right:8px}
+.nav-buttons{display:flex;justify-content:space-between;margin-top:20px}
+.nav-buttons .btn{min-width:120px}
+.btn-back{background:#f2f2f1;color:#5e8e82}
+.btn-back:hover{background:#e8e0d6}
+
+/* Results */
+.result-card{background:#fff;border-radius:16px;padding:32px;margin:20px 0;box-shadow:0 4px 20px rgba(0,0,0,0.08);text-align:center}
+.result-type{font-size:2em;color:#20646c;font-weight:bold;margin:10px 0}
+.result-subtitle{color:#a75e58;font-size:1.1em;font-style:italic;margin-bottom:20px}
+.pie-container{display:flex;justify-content:center;margin:24px 0}
+.pie-chart{width:220px;height:220px;border-radius:50%;position:relative;margin:0 auto}
+.pie-legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:16px 0}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.9em}
+.legend-dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.desc-card{background:#f6efe4;border-radius:10px;padding:20px 24px;margin:16px 0;text-align:left;border-left:4px solid #20646c}
+.desc-card h3{color:#20646c;margin-bottom:8px}
+.desc-card p{line-height:1.6;font-size:0.95em}
+.macro-table{width:100%;border-collapse:collapse;margin:16px 0}
+.macro-table th{background:#20646c;color:#fff;padding:10px;font-size:0.9em;text-align:left}
+.macro-table td{padding:10px 10px;border-bottom:1px solid #e8e0d6;font-size:0.95em}
+.macro-table tr:nth-child(even){background:#f6efe4}
+.score-summary{color:#5e8e82;font-size:0.9em;margin:12px 0}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- INTRO -->
+  <div id="introSection">
+    <div class="header">
+      <div class="brand">PABLO AQUÍ AHORA</div>
+      <h1>Descubre Tu Tipo<br>Metabólico Ancestral</h1>
+      <p>Cuestionario de Nutrición Ancestral</p>
+    </div>
+    <div class="intro-card">
+      <p>Este cuestionario te ayudará a determinar tu proporción óptima de macronutrientes (grasas, proteínas y carbohidratos) para sintonizar los mecanismos de tu cuerpo.</p>
+      <p>Un truco simple: si el alimento proviene de algo que tenía ojos (vacas, pollos, peces), es más alto en grasas y proteínas. Si no tenía ojos (vegetales, frutas, cereales), es más alto en carbohidratos. Excepciones: frutos secos, semillas y paltas, que son altos en grasa.</p>
+      <p><strong>Responde según cómo te sientes realmente</strong>, no según cómo crees que deberías comer. Si ninguna respuesta te representa, sáltala. Si ambas aplican en distintos momentos, puedes marcar las dos.</p>
+    </div>
+    <div class="center" style="margin:8px 0">
+      <input type="text" class="name-input" id="nameInput" placeholder="Escribe tu nombre..." oninput="document.getElementById('startBtn').disabled=!this.value.trim()">
+    </div>
+    <div class="center">
+      <button class="btn btn-primary" id="startBtn" disabled onclick="startQuiz()">Comenzar</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizSection" class="hidden">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+    <div id="questionContainer"></div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" id="backBtn" onclick="prevQuestion()">← Anterior</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultSection" class="hidden"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Duermo mejor:",
+    a: "cuando como un snack alto en proteínas y grasas 1-2 horas antes de dormir.",
+    b: "cuando como un snack alto en carbohidratos 3-4 horas antes de dormir."
+  },
+  {
+    q: "Duermo mejor si:",
+    a: "mi cena es principalmente proteína (carne, pollo, pescado, pavo, etc.) con algunas verduras u otros carbohidratos.",
+    b: "mi cena es principalmente verduras u otros carbohidratos con una porción pequeña de proteína (carne, pollo, pescado, pavo, etc.)."
+  },
+  {
+    q: "Duermo mejor y despierto descansado:",
+    a: "si no como postres dulces como tortas, dulces o galletas. Si como un postre rico pero no excesivamente dulce (como helado de crema), duermo bien.",
+    b: "si ocasionalmente como un postre dulce antes de dormir."
+  },
+  {
+    q: "Después de ejercicio intenso, me siento mejor cuando consumo:",
+    a: "alimentos o bebidas con mayor contenido de proteínas y/o grasas, como un batido de proteínas.",
+    b: "alimentos o bebidas más altos en carbohidratos (más dulces), como una bebida deportiva."
+  },
+  {
+    q: "Me siento mejor — mantengo claridad mental y bienestar hasta 4 horas después de comer — cuando como:",
+    a: "una comida basada en carne con carnes más pesadas como pollo con piel, carne asada o salmón, con una porción menor de carbohidratos.",
+    b: "una comida basada en carbohidratos con verduras, pan o arroz y una porción pequeña de carne liviana como pechuga de pollo o pescado blanco."
+  },
+  {
+    q: "Si estoy cansado y consumo azúcar o alimentos dulces como donas, dulces o bebidas azucaradas sin cantidades significativas de grasa o proteína:",
+    a: "tengo un subidón de energía pero luego caigo y me siento agotado.",
+    b: "me siento mejor y mis niveles de energía se restauran hasta mi próxima comida."
+  },
+  {
+    q: "¿Cuál afirmación describe mejor tu disposición hacia la comida en general?",
+    a: "Amo la comida y vivo para comer.",
+    b: "No me complico con la comida, como para vivir."
+  },
+  {
+    q: "Frecuentemente:",
+    a: "le agrego sal a mis comidas.",
+    b: "encuentro que las comidas están demasiado saladas para mi gusto."
+  },
+  {
+    q: "Instintivamente, prefiero comer:",
+    a: "carnes oscuras, como las piernas o muslos de pollo o pavo.",
+    b: "carnes blancas, como la pechuga de pollo o pavo."
+  },
+  {
+    q: "¿Qué lista de pescados/mariscos te atrae más?",
+    a: "Anchoas, salmón, sardinas, atún, camarones, pulpo, mejillones, ostras, langosta.",
+    b: "Pescado blanco, lenguado, merluza, reineta, corvina, trucha."
+  },
+  {
+    q: "Cuando como lácteos, me siento mejor después de comer:",
+    a: "yogurt y quesos más cremosos y con más grasa.",
+    b: "yogurt y quesos más livianos y bajos en grasa."
+  },
+  {
+    q: "Respecto a picar entre comidas:",
+    a: "tiendo a sentirme mejor cuando como snacks entre comidas o como varias comidas pequeñas durante el día.",
+    b: "tiendo a aguantar entre comidas sin necesidad de picar."
+  },
+  {
+    q: "¿Cómo prefieres instintivamente comenzar tu día para sentirte con más energía?",
+    a: "Un desayuno grande que incluya proteínas y grasas, como huevos con tocino.",
+    b: "Un desayuno liviano como cereal, fruta, yogurt, pan y quizás algo de huevo."
+  },
+  {
+    q: "¿Qué características te describen mejor?",
+    a: "En general, digiero bien la comida, tengo apetito por proteínas, me siento bien comiendo grasas, tiendo a ganar músculo con facilidad.",
+    b: "Soy de contextura más delgada, prefiero carnes livianas y alimentos bajos en grasa, me inclino más hacia actividades de resistencia."
+  }
+];
+
+let currentQ = 0;
+let answers = new Array(QUESTIONS.length).fill(null); // null, 'a', 'b', 'ab'
+let userName = '';
+
+function startQuiz() {
+  userName = document.getElementById('nameInput').value.trim();
+  document.getElementById('introSection').classList.add('hidden');
+  document.getElementById('quizSection').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const ans = answers[currentQ];
+  const selA = ans === 'a' || ans === 'ab';
+  const selB = ans === 'b' || ans === 'ab';
+
+  document.getElementById('progressFill').style.width = ((currentQ + 1) / QUESTIONS.length * 100) + '%';
+  document.getElementById('progressText').textContent = `Pregunta ${currentQ + 1} de ${QUESTIONS.length}`;
+  document.getElementById('backBtn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('nextBtn').textContent = currentQ === QUESTIONS.length - 1 ? 'Ver Resultados' : 'Siguiente →';
+
+  document.getElementById('questionContainer').innerHTML = `
+    <div class="question-card">
+      <div class="question-num">PREGUNTA ${currentQ + 1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="option ${selA ? 'selected' : ''}" onclick="selectOption('a')">
+        <span class="option-label">A.</span> ${q.a}
+      </div>
+      <div class="option ${selB ? 'selected' : ''}" onclick="selectOption('b')">
+        <span class="option-label">B.</span> ${q.b}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(opt) {
+  const current = answers[currentQ];
+  if (current === null) {
+    answers[currentQ] = opt;
+  } else if (current === opt) {
+    answers[currentQ] = null;
+  } else if (current === 'a' && opt === 'b') {
+    answers[currentQ] = 'ab';
+  } else if (current === 'b' && opt === 'a') {
+    answers[currentQ] = 'ab';
+  } else if (current === 'ab') {
+    answers[currentQ] = opt === 'a' ? 'b' : 'a';
+  }
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  let countA = 0, countB = 0;
+  answers.forEach(a => {
+    if (a === 'a') countA++;
+    else if (a === 'b') countB++;
+    else if (a === 'ab') { countA++; countB++; }
+  });
+
+  let type, subtitle, desc, protein, carbs, fats, color1, color2;
+  const diff = countA - countB;
+
+  if (diff >= 3) {
+    type = 'Tipo Polar';
+    subtitle = 'Mayor necesidad de proteínas y grasas';
+    protein = 45; carbs = 35; fats = 20;
+    desc = `<p>Tu metabolismo funciona mejor con una proporción mayor de proteínas y grasas saludables. Tu cuerpo tiende a digerir bien las carnes, te sientes satisfecho con alimentos más densos y necesitas menos carbohidratos para mantener tu energía estable.</p>
+    <p><strong>Recomendación general:</strong> Prioriza proteínas de calidad (carnes, pescados grasos, huevos) y grasas saludables (palta, frutos secos, aceite de oliva). Complementa con verduras y porciones moderadas de carbohidratos complejos.</p>`;
+    color1 = '#20646c'; color2 = '#a75e58';
+  } else if (diff <= -3) {
+    type = 'Tipo Ecuatorial';
+    subtitle = 'Mayor necesidad de carbohidratos';
+    protein = 20; carbs = 70; fats = 10;
+    desc = `<p>Tu metabolismo funciona mejor con una proporción mayor de carbohidratos. Tu cuerpo tiende a preferir comidas más livianas, carnes blancas y te sientes bien con frutas, verduras y granos. No necesitas tanta grasa para sentirte con energía.</p>
+    <p><strong>Recomendación general:</strong> Basa tu alimentación en verduras, frutas, granos integrales y proteínas livianas (pechuga de pollo, pescado blanco). Usa grasas con moderación.</p>`;
+    color1 = '#5e8e82'; color2 = '#a75e58';
+  } else {
+    type = 'Tipo Variable';
+    subtitle = 'Balance flexible entre macronutrientes';
+    protein = 40; carbs = 50; fats = 10;
+    desc = `<p>Tu metabolismo es flexible y se adapta bien a diferentes proporciones de macronutrientes. Puedes alternar entre comidas más altas en proteínas y otras más altas en carbohidratos según cómo te sientas cada día.</p>
+    <p><strong>Recomendación general:</strong> Mantén un balance entre proteínas, carbohidratos y grasas. Escucha a tu cuerpo: algunos días necesitarás más proteínas y otros más carbohidratos. La variedad es tu aliada.</p>`;
+    color1 = '#20646c'; color2 = '#5e8e82';
+  }
+
+  // Generate conic gradient for pie
+  const p1 = protein;
+  const p2 = protein + fats;
+  const pieGradient = `conic-gradient(#20646c 0% ${p1}%, #a75e58 ${p1}% ${p2}%, #5e8e82 ${p2}% 100%)`;
+
+  document.getElementById('quizSection').classList.add('hidden');
+  document.getElementById('resultSection').classList.remove('hidden');
+  document.getElementById('resultSection').innerHTML = `
+    <div class="header">
+      <div class="brand">PABLO AQUÍ AHORA</div>
+      <h1>Tu Tipo Metabólico Ancestral</h1>
+      <p>${userName}</p>
+    </div>
+    <div class="result-card">
+      <div class="result-type">${type}</div>
+      <div class="result-subtitle">${subtitle}</div>
+      <div class="score-summary">Respuestas A: ${countA} · Respuestas B: ${countB}</div>
+
+      <div class="pie-container">
+        <div class="pie-chart" style="background:${pieGradient}"></div>
+      </div>
+      <div class="pie-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#20646c"></span> Proteínas ${protein}%</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#a75e58"></span> Grasas ${fats}%</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#5e8e82"></span> Carbohidratos ${carbs}%</div>
+      </div>
+
+      <table class="macro-table">
+        <tr><th>Macronutriente</th><th>Proporción</th><th>Fuentes principales</th></tr>
+        <tr><td>Proteínas</td><td><strong>${protein}%</strong></td><td>Carnes, pescados, huevos</td></tr>
+        <tr><td>Carbohidratos</td><td><strong>${carbs}%</strong></td><td>Verduras, frutas, granos, cereales, legumbres</td></tr>
+        <tr><td>Grasas</td><td><strong>${fats}%</strong></td><td>Palta, frutos secos, aceite de oliva</td></tr>
+      </table>
+    </div>
+
+    <div class="desc-card">
+      <h3>${type}</h3>
+      ${desc}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar como PDF</button>
+    </div>
+
+    <div style="text-align:center;margin:20px 0;color:#b0c7c4;font-size:0.8em">
+      Pablo Aquí Ahora
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
